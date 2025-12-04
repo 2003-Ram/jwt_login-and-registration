@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <style>
+        :root {
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --primary: #2563eb;
+            --muted: #6b7280;
+            --danger: #dc2626
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .container {
+            background: var(--card);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+            max-width: 420px;
+            width: 100%
+        }
+
+        h2 {
+            margin: 0 0 14px 0;
+            font-size: 1.3rem
+        }
+
+        .form-group {
+            margin-bottom: 14px
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #111827
+        }
+
+        input[type=text],
+        input[type=email],
+        input[type=password] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.97rem
+        }
+
+        .password-wrap {
+            position: relative
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 6px;
+            font-size: 0.9rem
+        }
+
+        button[type=submit] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem
+        }
+
+        .small {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 10px
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 0.88rem;
+            margin-top: 6px;
+            display: none
+        }
+
+        .message {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+            display: block;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+
+        #authTabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--muted);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        button[type=submit]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div id="authTabs">
+            <button class="tab-btn active" id="loginTabBtn">Login</button>
+            <button class="tab-btn" id="registerTabBtn">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginTab" class="tab-content active">
+            <h2>Login</h2>
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="email" type="email" required placeholder="you@example.com">
+                    <div class="error" id="loginEmailError">Please enter a valid email address.</div>
+                </div>
+
+                <div class="form-group password-wrap">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" required minlength="6" placeholder="Your password">
+                    <button type="button" class="toggle-pass" id="toggleLoginPass" aria-label="Show password">Show</button>
+                    <div class="error" id="loginPasswordError">Password must be at least 6 characters.</div>
+                </div>
+
+                <button type="submit">Log in</button>
+                <div id="loginMessage" class="message"></div>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerTab" class="tab-content">
+            <h2>Register</h2>
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input id="registerUsername" name="username" type="text" required minlength="3" placeholder="Your username">
+                    <div class="error" id="registerUsernameError">Please enter at least 3 characters.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input id="registerEmail" name="email" type="email" required placeholder="you@example.com">
+                    <div class="error" id="registerEmailError">Please enter a valid email address.</div>
+                </div>
+
+                <div class="form-group password-wrap">
+                    <label for="registerPassword">Password</label>
+                    <input id="registerPassword" name="password" type="password" required minlength="6" placeholder="Your password">
+                    <button type="button" class="toggle-pass" id="toggleRegisterPass" aria-label="Show password">Show</button>
+                    <div class="error" id="registerPasswordError">Password must be at least 6 characters.</div>
+                </div>
+
+                <button type="submit">Register</button>
+                <div id="registerMessage" class="message"></div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api/auth';
+
+        // Tab switching
+        document.getElementById('loginTabBtn').addEventListener('click', () => {
+            document.getElementById('loginTab').classList.add('active');
+            document.getElementById('registerTab').classList.remove('active');
+            document.getElementById('loginTabBtn').classList.add('active');
+            document.getElementById('registerTabBtn').classList.remove('active');
+        });
+
+        document.getElementById('registerTabBtn').addEventListener('click', () => {
+            document.getElementById('registerTab').classList.add('active');
+            document.getElementById('loginTab').classList.remove('active');
+            document.getElementById('registerTabBtn').classList.add('active');
+            document.getElementById('loginTabBtn').classList.remove('active');
+        });
+
+        // Password toggle - Login
+        document.getElementById('toggleLoginPass').addEventListener('click', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('loginPassword');
+            const btn = document.getElementById('toggleLoginPass');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Show';
+            }
+        });
+
+        // Password toggle - Register
+        document.getElementById('toggleRegisterPass').addEventListener('click', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('registerPassword');
+            const btn = document.getElementById('toggleRegisterPass');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Show';
+            }
+        });
+
+        // Login form submit
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const messageDiv = document.getElementById('loginMessage');
+            const submitBtn = e.target.querySelector('button[type=submit]');
+
+            // Validation
+            let valid = true;
+            if (!document.getElementById('loginEmail').checkValidity()) {
+                document.getElementById('loginEmailError').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('loginEmailError').style.display = 'none';
+            }
+
+            if (password.length < 6) {
+                document.getElementById('loginPasswordError').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('loginPasswordError').style.display = 'none';
+            }
+
+            if (!valid) return;
+
+            submitBtn.disabled = true;
+            messageDiv.className = '';
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = `✓ ${data.message}\nToken: ${data.token.substring(0, 20)}...`;
+                    document.getElementById('loginForm').reset();
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = `✗ ${data.error}`;
+                }
+            } catch (err) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = `✗ Error: ${err.message}`;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Register form submit
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('registerUsername').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const messageDiv = document.getElementById('registerMessage');
+            const submitBtn = e.target.querySelector('button[type=submit]');
+
+            // Validation
+            let valid = true;
+            if (username.trim().length < 3) {
+                document.getElementById('registerUsernameError').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('registerUsernameError').style.display = 'none';
+            }
+
+            if (!document.getElementById('registerEmail').checkValidity()) {
+                document.getElementById('registerEmailError').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('registerEmailError').style.display = 'none';
+            }
+
+            if (password.length < 6) {
+                document.getElementById('registerPasswordError').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('registerPasswordError').style.display = 'none';
+            }
+
+            if (!valid) return;
+
+            submitBtn.disabled = true;
+            messageDiv.className = '';
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = `✓ ${data.message}\nToken: ${data.token.substring(0, 20)}...`;
+                    document.getElementById('registerForm').reset();
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = `✗ ${data.error}`;
+                }
+            } catch (err) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = `✗ Error: ${err.message}`;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
